@@ -1,0 +1,7 @@
+# made by the queue while it runs
+*.lock/
+*.stale-*/
+queue-build/
+queue-gpu/
+history.log
+history.old.log
