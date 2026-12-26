@@ -1,16 +1,16 @@
 ---
-name: pc-queue
+name: wait-your-turn
 description: Run slow builds, GPU programs and timings through the shared queue on this PC, so that several people, AI sessions and scripts don't overload it. Use before starting any compile, large test build, game, renderer, GPU test, benchmark or profiling run, and when asked who is running or waiting.
 ---
 
-# Use the PC queue
+# Wait your turn: the queue on this PC
 
 Other sessions and people share this PC. Start every slow build, GPU program and timing through the queue. It waits for its turn, runs the command and passes on its exit code.
 
-The queue is the folder in `PC_QUEUE`, or `C:\pc-queue` if that isn't set. In Git Bash:
+The queue is the folder in `WAIT_YOUR_TURN_DIR`, or `C:\wait-your-turn` if that isn't set. In Git Bash:
 
 ```bash
-Q=${PC_QUEUE:-/c/pc-queue}
+Q=${WAIT_YOUR_TURN_DIR:-/c/wait-your-turn}
 ```
 
 If `$Q/build.sh` doesn't exist, ask the user where the queue is. Never make a second copy: it would be a separate line.

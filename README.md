@@ -1,4 +1,4 @@
-# pc-queue
+# wait-your-turn
 
 Several people, AI coding sessions or scripts can share one Windows PC without overloading it. You put `build.sh`, `gpu.sh` or `quiet.sh` in front of a command, and it waits for its turn:
 
@@ -21,7 +21,7 @@ It is made for **Windows with Git Bash**, and has only been tested with small co
 You need [Git for Windows](https://git-scm.com/download/win), which includes Git Bash. In Git Bash:
 
 ```bash
-git clone https://github.com/Tuafo/pc-queue.git /c/pc-queue
+git clone https://github.com/Tuafo/wait-your-turn.git /c/wait-your-turn
 ```
 
 Any other folder on a local disk works too. **Everybody on the PC must use the same folder.** A second copy is a second line, and the two know nothing of each other.
@@ -29,7 +29,7 @@ Any other folder on a local disk works too. **Everybody on the PC must use the s
 Then go to your project and start your commands through the queue. `ann` is any short name without spaces; others see it in the line.
 
 ```bash
-Q=/c/pc-queue
+Q=/c/wait-your-turn
 
 # a build
 bash $Q/build.sh ann cargo build --release
@@ -45,23 +45,23 @@ bash $Q/quiet.sh ann bash $Q/gpu.sh ann ./my_program.exe
 From PowerShell:
 
 ```powershell
-& "C:\Program Files\Git\bin\bash.exe" -lc 'cd /c/path/to/project && bash /c/pc-queue/build.sh ann cargo build --release'
+& "C:\Program Files\Git\bin\bash.exe" -lc 'cd /c/path/to/project && bash /c/wait-your-turn/build.sh ann cargo build --release'
 ```
 
 The exit code of your command is passed on.
 
 ## With an AI coding agent
 
-[`skills/pc-queue/SKILL.md`](skills/pc-queue/SKILL.md) teaches an agent when and how to use the queue. For Claude Code, copy its folder into your skills folder:
+[`skills/wait-your-turn/SKILL.md`](skills/wait-your-turn/SKILL.md) teaches an agent when and how to use the queue. For Claude Code, copy its folder into your skills folder:
 
 ```bash
 mkdir -p ~/.claude/skills
-cp -r /c/pc-queue/skills/pc-queue ~/.claude/skills/
+cp -r /c/wait-your-turn/skills/wait-your-turn ~/.claude/skills/
 ```
 
-It expects the queue in `C:\pc-queue`. If yours is somewhere else, set the environment variable `PC_QUEUE` to that folder, written like `/d/tools/pc-queue`.
+It expects the queue in `C:\wait-your-turn`. If yours is somewhere else, set the environment variable `WAIT_YOUR_TURN_DIR` to that folder, written like `/d/tools/wait-your-turn`.
 
-For other agents, put the text of that file into their instructions. To have it used every time, add a line such as "Start every build and GPU run through the pc-queue skill" to your `CLAUDE.md` or `AGENTS.md`.
+For other agents, put the text of that file into their instructions. To have it used every time, add a line such as "Start every build and GPU run through the wait-your-turn skill" to your `CLAUDE.md` or `AGENTS.md`.
 
 ## Rules
 
